@@ -1,8 +1,8 @@
 import { AuthShell } from "@/components/sections/auth-shell";
 import { pageMeta } from "@/lib/site";
 
-export const metadata = pageMeta("Get Started", "Preview of LUCKYWAY registration. Accounts are coming in a later phase.", "/register");
+export const metadata = pageMeta("Get Started", "Create your LUCKYWAY account.", "/register");
 
-export default function Page() {
-  return <AuthShell mode="register" title="Create your account" />;
+export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string>> }) {
+  return <AuthShell mode="register" title="Create your account" params={await searchParams} />;
 }
