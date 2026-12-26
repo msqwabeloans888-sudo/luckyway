@@ -1,4 +1,4 @@
-# LUCKYWAY: Phase 1 public website
+# LUCKYWAY
 
 FIND. QUALIFY. WIN. For construction and mining. Domain: luckyway.co.za
 
@@ -43,6 +43,20 @@ Both are optional. Copy `.env.example` to `.env.local`. They are read at build t
 3. Add the environment variables above, then deploy.
 4. Under the project's domain settings, add `luckyway.co.za` and `www.luckyway.co.za`, then create the DNS records Vercel shows at your domain registrar.
 
+## Supabase setup
+
+1. Create a project at supabase.com (or use your existing one).
+2. In **SQL Editor**, run `supabase/migrations/20261226000000_phase3.sql` once. It expects that these tables do not already exist.
+3. In **Authentication > URL Configuration**, set Site URL to your live address and add `https://YOUR-DOMAIN/auth/confirm**` to Redirect URLs (add each domain you use).
+4. In **Authentication > Providers > Email**, keep "Confirm email" on and set the minimum password length to 10.
+5. In Vercel **Settings > Environment Variables**, add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (the `sb_publishable_...` key, never a secret key), then redeploy.
+6. Before real customers: add custom SMTP in **Authentication > Emails**. The built-in sender is heavily limited and meant for testing.
+7. Recommended, so links work when opened on another device. In the email templates use:
+   - Confirm signup: `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=signup`
+   - Reset password: `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery`
+
+Security tests: `supabase/tests/` (run `local-stubs.sql`, the migration, then `rls.test.sql` on an empty local PostgreSQL only).
+
 ## Structure
 
 ```
@@ -64,9 +78,9 @@ public/       artwork and social sharing image
 
 ## What is deliberately not built
 
-No accounts, database, payments, AI, email sending or live tender data.
+No payments, AI, email sending or live tender data.
 
-- Sign-in and registration validate input, clear the form and state that nothing was sent or stored.
+- No team invitation screen or document upload screen yet (database functions and storage rules are ready).
 - The contact form prepares a message to copy or open in an email app. It does not send it.
 - Bid check, passport, proposal and partner screens use fictional data held in the code.
 
