@@ -1,9 +1,9 @@
 import Image from "next/image";
 import { Heading } from "@/components/sections/section";
-import { AuthForm } from "@/components/forms/auth-form";
+import { AuthForm, type AuthMode } from "@/components/forms/auth-form";
 import { site } from "@/lib/site";
 
-export function AuthShell({ mode, title }: { mode: "sign-in" | "register"; title: string }) {
+export function AuthShell({ mode, title, params }: { mode: AuthMode; title: string; params?: Record<string, string> }) {
   return (
     <div className="grid min-h-[80vh] lg:grid-cols-2">
       <div className="relative hidden border-r border-line lg:block">
@@ -14,7 +14,7 @@ export function AuthShell({ mode, title }: { mode: "sign-in" | "register"; title
       <div className="flex items-center justify-center px-5 py-16">
         <div className="w-full max-w-md">
           <Heading as="h1" className="mb-6 !text-4xl">{title}</Heading>
-          <AuthForm mode={mode} />
+          <AuthForm mode={mode} params={params} />
         </div>
       </div>
     </div>
