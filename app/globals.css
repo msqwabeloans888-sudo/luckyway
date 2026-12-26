@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #05080d;
+  --color-navy: #081426;
+  --color-graphite: #151c26;
+  --color-gold: #d9a62e;
+  --color-gold-bright: #ffc94d;
+  --color-silver: #a9b4c4;
+  --color-line: rgb(169 180 196 / 0.16);
+  --color-danger: #ff9b8a;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; color-scheme: dark; }
+body { background: var(--color-ink); color: #fff; font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--color-gold-bright); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-gold-bright); outline-offset: 3px; }
+
+@utility display {
+  font-stretch: 118%;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+@utility container-x {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) { padding-inline: 2rem; }
+}
+@utility survey-grid {
+  background-image: linear-gradient(var(--color-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 70% 20%, #000, transparent 72%);
+}
+@utility gold-text {
+  background: linear-gradient(180deg, #ffe08a 0%, var(--color-gold-bright) 45%, var(--color-gold) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility panel {
+  border: 1px solid rgb(217 166 46 / 0.28);
+  background: linear-gradient(155deg, rgb(32 46 72 / 0.9), rgb(8 20 38 / 0.85) 45%, rgb(5 8 13 / 0.95));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 18px 40px -20px rgb(0 0 0 / 0.9);
+}
+@utility horizon {
+  background: radial-gradient(60% 55% at 85% 0%, rgb(217 166 46 / 0.16), transparent 70%), radial-gradient(70% 60% at 10% 100%, rgb(37 76 140 / 0.28), transparent 70%), var(--color-ink);
+}
+@utility glass {
+  background: rgb(8 20 38 / 0.72);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--color-line);
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes open { from { height: 0; } to { height: var(--radix-accordion-content-height); } }
+@keyframes close { from { height: var(--radix-accordion-content-height); } to { height: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
